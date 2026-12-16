@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Presidenci@</title>
+<meta name="description" content="Presidenci@: gobierno del conjunto AGP.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="presidencia-icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="presidencia-icon-180.svg">
+<meta name="theme-color" content="#F7F6F2">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#F7F6F2;color:#2B2B2B;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(247,246,242,.94);backdrop-filter:blur(8px);border-bottom:2px solid #B69A60}
+header img{width:44px;height:44px;border-radius:12px;background:#fff}
+h1{font-size:20px;margin:0}.ver{font-size:12px;color:#6B6250}
+.sp{flex:1}.iconbtn{width:42px;height:42px;border-radius:50%;border:1px solid #E3D9C4;background:#FFFFFF;color:#2B2B2B;font-size:20px;cursor:pointer}
+.checking{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+nav{display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:1;min-width:62px;border:1px solid #E3D9C4;background:#FFFFFF;color:#2B2B2B;border-radius:14px;padding:8px 2px;font-size:12px;cursor:pointer}
+nav button .sym{display:block;font-size:20px;line-height:1.15}
+nav button[aria-selected="true"]{background:#B69A60;color:#FFFFFF;border-color:#B69A60}
+main{padding:12px 14px 90px;max-width:760px;margin:0 auto}
+.panel{display:none}.panel.on{display:block}
+.card{border:1px solid #E3D9C4;background:#FFFFFF;border-radius:18px;padding:18px;margin:10px 0}
+.empty{text-align:center;color:#6B6250;padding:26px 10px}.empty .big{font-size:40px;display:block;margin-bottom:8px;color:#B69A60}
+.note{font-size:13px;color:#6B6250;line-height:1.5}
+details{border:1px solid #E3D9C4;background:#FFFFFF;border-radius:16px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}summary::after{content:"▸";color:#B69A60}
+details[open] summary::after{content:"▾"}details .body{padding:0 16px 16px;line-height:1.55;font-size:14px}
+.search{width:100%;padding:12px 14px;border-radius:14px;border:1px solid #E3D9C4;background:#FFFFFF;color:#2B2B2B;font-size:15px}
+.overlay{position:fixed;inset:0;background:rgba(2,6,14,.72);display:none;z-index:20}
+.overlay.on{display:block}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#F7F6F2;color:#2B2B2B;border-top:2px solid #B69A60;border-radius:22px 22px 0 0;padding:14px 16px 30px}
+.sheet .top{position:sticky;top:-14px;display:flex;align-items:center;gap:10px;background:#F7F6F2;padding:12px 0 8px;z-index:2}
+.sheet .top img{width:36px;height:36px;border-radius:10px;background:#fff}
+.x{margin-left:auto;width:40px;height:40px;border-radius:50%;border:1px solid #E3D9C4;background:#FFFFFF;color:#2B2B2B;font-size:18px;cursor:pointer}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#B69A60;color:#FFFFFF;padding:10px 16px;border-radius:999px;font-size:13px;display:none;z-index:30;max-width:92vw;text-align:center}
+footer{position:fixed;left:0;right:0;bottom:0;padding:8px;text-align:center;font-size:11px;color:#6B6250;background:rgba(247,246,242,.94)}
+</style></head><body>
+<header><img src="presidencia-icon-192.svg" alt="Presidenci@">
+<div><h1>Presidenci@</h1><span class="ver">v<span id="ver">1.0</span> · visual</span></div>
+<div class="sp"></div>
+<button class="iconbtn" id="refresh" aria-label="Actualizar" title="Actualizar">↻</button>
+<button class="iconbtn" id="helpBtn" aria-label="Ayuda" title="Ayuda">?</button></header>
+<nav role="tablist" aria-label="Secciones"><button role="tab" aria-selected="true" data-p="gobierno"><span class="sym">♛</span>Gobierno</button><button role="tab" aria-selected="false" data-p="ambitos"><span class="sym">▦</span>Ámbitos</button><button role="tab" aria-selected="false" data-p="decisiones"><span class="sym">✓</span>Decisiones</button><button role="tab" aria-selected="false" data-p="archivo"><span class="sym">▤</span>Archivo</button></nav>
+<main><section class="panel on" id="p-gobierno"><div class="card empty"><span class="big">♛</span>Sin asuntos de gobierno cargados.<p class="note">Presidenci@ gobierna el conjunto AGP. Esta vista no está conectada a tus datos: no se ha cambiado ni inventado ninguno.</p></div></section><section class="panel" id="p-ambitos"><div class="card empty"><span class="big">▦</span>Sin ámbitos cargados.<p class="note">Vicepresidencia coordina; Industri@l y Gestorí@ responden por su trabajo; @genda, Tr@der y €conomi@ son ámbitos separados. Lo personal no circula por Presidenci@ ni se mezcla con empresa.</p></div></section><section class="panel" id="p-decisiones"><div class="card empty"><span class="big">✓</span>Sin decisiones cargadas.<p class="note">@urelio conserva la última palabra. Preparado no es aprobado, y aprobado no es ejecutado.</p></div></section><section class="panel" id="p-archivo"><div class="card empty"><span class="big">▤</span>Sin archivo cargado.<p class="note">Aquí irá lo cerrado y comprobado, con su evidencia.</p></div></section><details><summary>↻ Cómo funciona</summary><div class="body"><p>Agenda → Acción → Agenda: se localiza el asunto, se confirma en la fuente, se actúa solo lo autorizado y el resultado comprobado queda en el mismo asunto.</p><p>La unidad de trabajo es el asunto, no el chat ni el correo.</p></div></details><details><summary>◉ Evidencia</summary><div class="body"><p>Verificado · confirmado por @urelio · reportado por tercero · propuesto · preparado · probado con datos ficticios · bloqueado/no probado.</p><p>«No verificado» nunca es «no existe». Publicado ≠ avisado ≠ leído ≠ en marcha ≠ respondido ≠ contrastado.</p></div></details>
+<details><summary>? Preguntas frecuentes</summary><div class="body">
+<input class="search" id="faqSearch" type="search" placeholder="Buscar en la ayuda…" aria-label="Buscar en la ayuda">
+<div id="faqList"><p><b>¿Qué gobierna Presidenci@?</b><br>El conjunto AGP, no una sola aplicación. Cada ámbito responde por su trabajo y @urelio conserva la última palabra.</p><p><b>¿Esta vista tiene mis datos?</b><br>No. Es la vuelta visual con logo nuevo, sin conexión a datos y sin cambiar ninguno.</p><p><b>¿Se actualiza sola?</b><br>Al abrir comprueba su versión y, si hay una nueva publicada, se recarga en ella. El ↻ fuerza la comprobación.</p></div></div></details>
+</main>
+<div class="overlay" id="help"><div class="sheet" role="dialog" aria-label="Ayuda">
+<div class="top"><img src="presidencia-icon-192.svg" alt=""><b>Ayuda · Presidenci@</b><button class="x" id="helpX" aria-label="Cerrar">✕</button></div>
+<p class="note">Símbolos: ♛ Gobierno · ▦ Ámbitos · ✓ Decisiones · ▤ Archivo · ↻ actualizar · ? ayuda · ✕ cerrar.</p>
+<p>Todo arranca plegado. Toca una sección arriba y despliega solo lo que necesites.</p>
+<p>En Opera: abre esta dirección y añádela a la pantalla de inicio; debe proponer «Presidenci@» con su logo dorado de cascos.</p>
+<p id="updateStatus" class="note"></p></div></div>
+<div id="toast"></div>
+<footer>Presidenci@ v<span class="ver2">1.0</span> · vista visual, sin datos conectados</footer>
+<script>
+var VERSION="1.0";
+document.getElementById("ver").textContent=VERSION;
+document.querySelector(".ver2").textContent=VERSION;
+var tabs=document.querySelectorAll("nav button");
+tabs.forEach(function(b){b.addEventListener("click",function(){
+ tabs.forEach(function(x){x.setAttribute("aria-selected","false")});
+ b.setAttribute("aria-selected","true");
+ document.querySelectorAll(".panel").forEach(function(p){p.classList.remove("on")});
+ document.getElementById("p-"+b.dataset.p).classList.add("on");
+ window.scrollTo({top:0});})});
+var help=document.getElementById("help");
+document.getElementById("helpBtn").addEventListener("click",function(){help.classList.add("on")});
+document.getElementById("helpX").addEventListener("click",function(){help.classList.remove("on")});
+help.addEventListener("click",function(ev){if(ev.target===help)help.classList.remove("on")});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")help.classList.remove("on")});
+document.getElementById("faqSearch").addEventListener("input",function(){
+ var q=this.value.toLowerCase();
+ document.querySelectorAll("#faqList p").forEach(function(p){
+  p.style.display=p.textContent.toLowerCase().indexOf(q)>-1?"":"none";});});
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";
+ setTimeout(function(){t.style.display="none"},3500);}
+function newer(a,b){var pa=String(a).split("."),pb=String(b).split(".");
+ for(var i=0;i<Math.max(pa.length,pb.length);i++){
+  var x=parseInt(pa[i],10)||0,y=parseInt(pb[i],10)||0;
+  if(x!==y)return x>y;}return false;}
+var checking=false;
+function checkUpdate(force){
+ if(checking)return;checking=true;
+ var btn=document.getElementById("refresh");btn.classList.add("checking");
+ var st=document.getElementById("updateStatus");
+ function done(){checking=false;btn.classList.remove("checking");}
+ if(!/^https?:$/.test(location.protocol)){done();
+  st.textContent="Archivo suelto v"+VERSION+": foto fija, no se actualiza solo.";
+  if(force)toast("Foto fija v"+VERSION);return;}
+ fetch("assets/version.json?t="+Date.now(),{cache:"no-store"})
+ .then(function(r){if(!r.ok)throw new Error("version");return r.json();})
+ .then(function(d){done();
+  if(d&&d.version&&newer(d.version,VERSION)){
+   st.textContent="Nueva versión v"+d.version+": recargando…";
+   var u=new URL(location.href);u.searchParams.set("v",d.version);
+   u.searchParams.set("t",Date.now());location.replace(u.toString());
+  }else{st.textContent="Ya estás en la última versión (v"+VERSION+").";
+   if(force)toast("Ya estás en la última versión v"+VERSION);}})
+ .catch(function(){done();st.textContent="No se pudo comprobar la versión.";
+  if(force)toast("No se pudo comprobar la versión");});
+}
+document.getElementById("refresh").addEventListener("click",function(){checkUpdate(true)});
+checkUpdate(false);
+</script></body></html>

@@ -1,0 +1,61 @@
+{
+  "name": "Presidenci@",
+  "short_name": "Presidenci@",
+  "lang": "es",
+  "description": "Presidenci@: gobierno del conjunto AGP.",
+  "id": "/agp-presidencia/index.html",
+  "scope": "/agp-presidencia/",
+  "start_url": "/agp-presidencia/index.html",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#F7F6F2",
+  "theme_color": "#F7F6F2",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "presidencia-icon-48.svg",
+      "sizes": "48x48",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-96.svg",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-144.svg",
+      "sizes": "144x144",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-180.svg",
+      "sizes": "180x180",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "presidencia-icon-maskable-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
